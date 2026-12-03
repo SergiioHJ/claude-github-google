@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de empleados</title>
+  <meta name="description" content="Consulta y registra empleados de tu organización.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Plantilla</div>
+      <nav class="nav" aria-label="Principal">
+        <a href="#empleados" data-view="empleados">Empleados <span class="count" id="navCount">0</span></a>
+        <a href="#nuevo" data-view="nuevo">Agregar empleado</a>
+      </nav>
+      <p class="side-note">Los datos se guardan en este navegador.</p>
+    </aside>
+
+    <main class="main">
+      <!-- Vista: lista -->
+      <section id="view-empleados" class="view" aria-labelledby="t1">
+        <header class="head">
+          <div>
+            <h1 id="t1">Empleados</h1>
+            <p class="sub" id="summary"></p>
+          </div>
+          <div class="head-actions">
+            <button class="btn ghost" id="exportBtn" type="button">Exportar CSV</button>
+            <a class="btn primary" href="#nuevo">Agregar empleado</a>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Buscar por nombre, correo o puesto" aria-label="Buscar empleados">
+          <select id="filterDept" aria-label="Filtrar por departamento"></select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Empleado</th><th>Puesto</th><th>Departamento</th><th>Ingreso</th><th><span class="sr">Acciones</span></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div id="empty" class="empty" hidden>
+            <p><strong>No hay empleados para mostrar.</strong></p>
+            <p>Agrega el primero o cambia los filtros de búsqueda.</p>
+            <a class="btn primary" href="#nuevo">Agregar empleado</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vista: formulario -->
+      <section id="view-nuevo" class="view" aria-labelledby="t2" hidden>
+        <header class="head">
+          <div>
+            <h1 id="t2">Agregar empleado</h1>
+            <p class="sub">Los campos con asterisco son obligatorios.</p>
+          </div>
+        </header>
+
+        <form id="form" class="form" novalidate>
+          <div class="field"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" required autocomplete="given-name"><small class="err"></small></div>
+          <div class="field"><label for="apellido">Apellido *</label><input id="apellido" name="apellido" required autocomplete="family-name"><small class="err"></small></div>
+          <div class="field"><label for="email">Correo electrónico *</label><input id="email" name="email" type="email" required autocomplete="email"><small class="err"></small></div>
+          <div class="field"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"><small class="err"></small></div>
+          <div class="field"><label for="puesto">Puesto *</label><input id="puesto" name="puesto" required><small class="err"></small></div>
+          <div class="field"><label for="departamento">Departamento *</label>
+            <select id="departamento" name="departamento" required></select><small class="err"></small></div>
+          <div class="field"><label for="ingreso">Fecha de ingreso *</label><input id="ingreso" name="ingreso" type="date" required><small class="err"></small></div>
+          <div class="actions">
+            <button class="btn primary" type="submit">Guardar empleado</button>
+            <a class="btn ghost" href="#empleados">Cancelar</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
